@@ -10,7 +10,7 @@ fig, axs = plt.subplots(2, 2, figsize=(10, 6))
 axs = axs.flat
 for i in range(4):
     Ts = 1/Fs[i]
-    n = np.arange(-3/Ts, 3/Ts + 1)
+    n = np.arange(np.ceil(-3/Ts), np.floor(3/Ts) + 1)
     tn = n * Ts
     xn = np.sinc(B * tn) ** 2
 

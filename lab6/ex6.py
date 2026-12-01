@@ -4,7 +4,6 @@ import scipy.signal as sig
 
 x = np.genfromtxt("Train.csv", delimiter=',', skip_header=1, usecols=2)
 fs = 1 / 3600
-nyq = fs / 2
 
 #a 3 zile = 72 esantioane
 start = 9456
@@ -22,10 +21,14 @@ plt.show()
 '''
 Exercitiul 6 c)
 
-vreau sa pastrez trendul zilnic + varfurile de dimineata/seara si sa taiem restul
-=> tai tot ce e mai rapid de ~10h
-fc = 0.2 * nyq = 0.2 * 1/7200 ~ 2.78e-5 Hz
-normalizat: Wn = 0.2 (1 = Nyquist)
+vreau sa pastrez trendul zilnic (24h) + varfurile de dimineata/seara si sa tai restul
+=> taietura la ~10h: tot ce oscileaza mai repede de 10h e zgomot
+
+esantionez din ora in ora => fs = 1/3600 Hz, nyq = fs/2 = 1/7200 Hz
+perioada 10h => fc = 1/(10*3600) ~ 2.78e-5 Hz
+
+normalizez la Nyquist
+Wn = fc / nyq = 2.78e-5 / 1.39e-4 = 0.2
 '''
 Wn = 0.2
 

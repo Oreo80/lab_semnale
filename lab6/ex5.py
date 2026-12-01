@@ -12,7 +12,7 @@ def hanning(N):
 
 
 Nw = 200
-t = np.linspace(0, 1, Nw)
+t = np.linspace(0, 0.1, Nw)
 x = np.sin(2 * np.pi * 100 * t)
 
 fig, axs = plt.subplots(3, 1, figsize=(10, 6))
