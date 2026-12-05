@@ -49,6 +49,19 @@ ax.legend()
 plt.savefig("ex6e.pdf")
 plt.show()
 
+n = len(x)
+f = fs * np.arange(n // 2) / n
+X = [np.abs(np.fft.fft(s) / n)[:n // 2] for s in (x, y_but, y_che)]
+
+fig, ax = plt.subplots(figsize=(12, 6))
+ax.stem(f, X[0], linefmt='k', markerfmt='ko', label="brut")
+ax.stem(f, X[1], linefmt='C0', markerfmt='C0o', label="Butterworth")
+ax.stem(f, X[2], linefmt='C1', markerfmt='C1o', label="Chebyshev rp=5")
+ax.set_yscale('log')
+ax.legend()
+plt.savefig("ex6e_fft.pdf")
+plt.show()
+
 '''
 Exercitiul 6 e)
 
@@ -81,3 +94,25 @@ ordin mai mic => netezeste prea putin
 rp mai mic la Chebyshev => ondulatii mai mici, se apropie de Butterworth
 optim: Butterworth ordin 5, Wn = 0.2
 '''
+
+#f fft
+fig, axs = plt.subplots(2, 1, figsize=(12, 8))
+axs[0].stem(f, X[0], linefmt='k', markerfmt='ko', label="brut")
+for i, N in enumerate([2, 5, 8]):
+    b, a = sig.butter(N, Wn, btype='low')
+    y = sig.filtfilt(b, a, x)
+    axs[0].stem(f, np.abs(np.fft.fft(y) / n)[:n // 2], linefmt=f'C{i}', markerfmt=f'C{i}o', label=f"Butter N={N}")
+
+axs[1].stem(f, X[0], linefmt='k', markerfmt='ko', label="brut")
+for i, rp in enumerate([1, 5, 10]):
+    b, a = sig.cheby1(5, rp, Wn, btype='low')
+    y = sig.filtfilt(b, a, x)
+    axs[1].stem(f, np.abs(np.fft.fft(y) / n)[:n // 2], linefmt=f'C{i}', markerfmt=f'C{i}o', label=f"Cheby rp={rp}")
+
+axs[0].set_yscale('log')
+axs[1].set_yscale('log')
+axs[0].legend()
+axs[1].legend()
+plt.tight_layout()
+plt.savefig("ex6f_fft.pdf")
+plt.show()
